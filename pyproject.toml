@@ -1,0 +1,22 @@
+[project]
+name = "roadsense"
+version = "0.1.0"
+description = "Self driving AI with Genetic Algorithm and Neural Network"
+readme = "README.md"
+authors = [
+    { name = "adikhw", email = "adikhwan8@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pygame-ce>=2.5.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
