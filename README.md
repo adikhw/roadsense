@@ -16,6 +16,16 @@ Project ini berfokus pada pembangunan AI dari nol, mulai dari sistem sensor dan 
 
 **Work in Progress**
 
+## Cara menjalankan
+
+```bash
+uv sync
+uv run src/main.py                  # map1
+uv run src/main.py maps/map3.png    # map lain
+```
+
+Panah atas/bawah untuk gas dan rem, kiri/kanan untuk belok.
+
 ## Tujuan project
 
 Membangun AI Agent yang mampu mempelajari navigasi dan mengemudi secara mandiri melalui genetic algorithm, kemudian menguji kemampuannya dalam menghadapi lingkungan baru yang belum pernah digunakan selama proses training.
