@@ -1,5 +1,7 @@
 import pygame
 
+import sys
+
 import config
 import render
 from car import Car
@@ -11,7 +13,8 @@ def drive():
     pygame.init()
     screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT))
     clock = pygame.time.Clock()
-    track = load_track("maps/map1.png")
+    path = sys.argv[1] if len(sys.argv) > 1 else "maps/map1.png"
+    track = load_track(path)
     car = Car(*track.start, track.angle)
     running = True
 
