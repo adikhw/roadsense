@@ -6,7 +6,7 @@ import pygame
 import config
 import render
 from car import Car
-from ga import create_population
+from ga import create_population, next_generation
 from sensor import read_sensors
 from sim import run_generation
 from track import load_track
@@ -66,9 +66,12 @@ def train():
     pygame.display.flip()
     clock.tick(60)
 
-  fitness = run_generation(population, track, on_frame)
-  print(max(fitness))
-  pygame.quit()
+  generation = 0
+  while True:
+    generation += 1
+    fitness = run_generation(population, track, on_frame)
+    print(generation, max(fitness), np.mean(fitness))
+    population = next_generation(population, fitness, rng)
 
 
 if __name__ == "__main__":
