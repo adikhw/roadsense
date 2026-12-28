@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pygame
 
@@ -69,6 +70,7 @@ def train():
         clock.tick(60)
 
     generation = 0
+    history = []
     while True:
         generation += 1
         scores_per_map = []
@@ -80,6 +82,8 @@ def train():
         best_index = np.argmax(fitness)
         np.save("models/best.npy", population[best_index])
         print(generation, max(fitness), np.mean(fitness))
+        history.append((max(fitness), np.mean(fitness)))
+        np.save("models/history.npy", np.array(history))
         population = next_generation(population, fitness, rng)
 
 
@@ -119,6 +123,19 @@ def run_test(map_path):
     pygame.quit()
 
 
+def plot():
+    if not Path("models/history.npy").exists():
+        print("Train first")
+        return
+    history = np.load("models/history.npy")
+    plt.plot(history[:, 0], label="best")
+    plt.plot(history[:, 1], label="average")
+    plt.xlabel("generation")
+    plt.ylabel("fitness")
+    plt.legend()
+    plt.show()
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "drive"
     if mode == "train":
@@ -126,5 +143,7 @@ if __name__ == "__main__":
     elif mode == "test":
         map_path = sys.argv[2] if len(sys.argv) > 2 else "maps/map4.png"
         run_test(map_path)
+    elif mode == "plot":
+        plot()
     else:
         drive()
