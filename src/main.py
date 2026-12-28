@@ -47,36 +47,15 @@ def drive():
 
 
 def train():
-    pygame.init()
-    screen = pygame.display.set_mode((config.WIDTH, config.HEIGHT))
-    clock = pygame.time.Clock()
-
     tracks = [load_track(f"maps/map{i}.png") for i in (1, 2, 3)]
     rng = np.random.default_rng()
     population = create_population(rng, config.POPULATION)
-    current_track = tracks[0]
 
-    def on_frame(agents):
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-                sys.exit()
-
-        render.draw_track(screen, current_track)
-        for agent in agents:
-            if agent.alive:
-                render.draw_car(screen, agent.car)
-        pygame.display.flip()
-        clock.tick(60)
-
-    generation = 0
     history = []
-    while True:
-        generation += 1
+    for generation in range(1, 101):
         scores_per_map = []
         for track in tracks:
-            current_track = track
-            scores_per_map.append(run_generation(population, track, on_frame))
+            scores_per_map.append(run_generation(population, track))
 
         fitness = np.mean(scores_per_map, axis=0)
         best_index = np.argmax(fitness)
